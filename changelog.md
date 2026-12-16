@@ -5,7 +5,7 @@
 * Added config system. Currently, has configs for each ore
   * spawnsPerChunk
   * maxVeinSize 
-  * minY
+  * minYg
   * maxY
 * Improved RuntimeAssets
   * 0xNull12 provided a fix for the resource pack breaking on reload

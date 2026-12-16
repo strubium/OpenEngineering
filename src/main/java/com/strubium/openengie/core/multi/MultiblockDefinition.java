@@ -46,10 +46,13 @@ public final class MultiblockDefinition {
     /** One baked model drawn by the master's renderer. Offsets are in blocks. */
     public static final class ModelPart {
         public final ResourceLocation model;
+        @Nullable
+        public final ResourceLocation activeModel;
         public final double dx, dy, dz;
 
-        public ModelPart(ResourceLocation model, double dx, double dy, double dz) {
+        public ModelPart(ResourceLocation model, @Nullable ResourceLocation activeModel, double dx, double dy, double dz) {
             this.model = model;
+            this.activeModel = activeModel;
             this.dx = dx;
             this.dy = dy;
             this.dz = dz;
@@ -136,6 +139,10 @@ public final class MultiblockDefinition {
 
     public BlockPos masterWorldPos(BlockPos base, EnumFacing front) {
         return toWorld(base, front, masterLocal.getX(), masterLocal.getY(), masterLocal.getZ());
+    }
+
+    public boolean matches(int x, int y, int z, IBlockState state) {
+        return matcher.matches(x, y, z, state);
     }
 
     /** Bounding box (in world space) of the whole structure, slightly inflated for model overhang. */
@@ -265,7 +272,11 @@ public final class MultiblockDefinition {
 
         /** Adds a model drawn by the master's renderer, see class docs for the authoring space. */
         public Builder model(ResourceLocation model, double dx, double dy, double dz) {
-            this.modelParts.add(new ModelPart(model, dx, dy, dz));
+            this.modelParts.add(new ModelPart(model, null, dx, dy, dz));
+            return this;
+        }
+        public Builder model(ResourceLocation model, @Nullable ResourceLocation activeModel, double dx, double dy, double dz) {
+            this.modelParts.add(new ModelPart(model, activeModel, dx, dy, dz));
             return this;
         }
 

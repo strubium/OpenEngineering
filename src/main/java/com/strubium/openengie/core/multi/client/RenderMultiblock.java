@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.lwjgl.opengl.GL11;
@@ -48,9 +49,12 @@ public class RenderMultiblock extends TileEntitySpecialRenderer<TileMultiblockMa
         GlStateManager.translate(-0.5, 0, -0.5);
 
         Tessellator tess = Tessellator.getInstance();
+        boolean active = te.isActive();
+
         for (MultiblockDefinition.ModelPart part : def.getModelParts()) {
+            ResourceLocation modelLoc = (active && part.activeModel != null) ? part.activeModel : part.model;
             IBakedModel model = dispatcher.getBlockModelShapes().getModelManager()
-                    .getModel(new ModelResourceLocation(part.model, "inventory"));
+                    .getModel(new ModelResourceLocation(modelLoc, "inventory"));
             BufferBuilder buf = tess.getBuffer();
             buf.begin(GL11.GL_QUADS, DefaultVertexFormats.BLOCK);
             // The block model renderer bakes the absolute world position into the vertices; cancel it out.

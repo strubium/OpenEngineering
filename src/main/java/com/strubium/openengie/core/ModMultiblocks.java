@@ -18,7 +18,11 @@ public class ModMultiblocks {
                         .master(1, 0, 0)            // front-right-bottom: structure extends +X/+Y/+Z from master in model space
                         .slots(2, 1)
                         .fuel(true)
-                        .model(new ResourceLocation(Tags.MOD_ID, "multiblock/alloy_kiln"), 0, 0, 0)
+                        .model(
+                                new ResourceLocation(Tags.MOD_ID, "multiblock/alloy_kiln"),
+                                new ResourceLocation(Tags.MOD_ID, "multiblock/alloy_kiln_on"),
+                                0, 0, 0
+                        )
                         .icon(() -> new ItemStack(ModBlocks.ALLOY_KILN_BRICK))
                         .build());
     }

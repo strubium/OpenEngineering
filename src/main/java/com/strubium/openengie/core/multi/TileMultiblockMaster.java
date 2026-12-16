@@ -3,6 +3,7 @@ package com.strubium.openengie.core.multi;
 import com.strubium.openengie.core.multi.recipe.MultiblockRecipe;
 import com.strubium.openengie.core.multi.recipe.MultiblockRecipeRegistry;
 import net.minecraft.item.ItemStack;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.util.ITickable;
@@ -30,6 +31,7 @@ public class TileMultiblockMaster extends TileMultiblockPart implements ITickabl
     private int progress, maxProgress, burnTime, maxBurnTime;
     @Nullable
     private MultiblockRecipe activeRecipe;
+    private boolean wasActive;
 
     @Override
     protected void onDefinitionSet(MultiblockDefinition def) {
@@ -47,6 +49,11 @@ public class TileMultiblockMaster extends TileMultiblockPart implements ITickabl
     @Nullable
     @Override
     public TileMultiblockMaster getMaster() { return this; }
+
+    /** True when the multiblock is actively burning fuel or processing a recipe. */
+    public boolean isActive() {
+        return hasFuel ? burnTime > 0 : (activeRecipe != null && progress > 0);
+    }
 
     public ItemStackHandler getInventory() { return inventory; }
     public IItemHandler getExternalHandler() { return external; }
@@ -114,6 +121,14 @@ public class TileMultiblockMaster extends TileMultiblockPart implements ITickabl
         } else if (progress > 0) {
             progress = Math.max(0, progress - 2); // cool down
             changed = true;
+        }
+
+        boolean active = isActive();
+        if (active != wasActive) {
+            wasActive = active;
+            changed = true;
+            IBlockState state = world.getBlockState(pos);
+            world.notifyBlockUpdate(pos, state, state, 3);
         }
 
         if (changed) markDirty();

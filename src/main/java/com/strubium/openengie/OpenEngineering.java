@@ -4,12 +4,13 @@ import com.strubium.openengie.assets.RuntimeAssets;
 import com.strubium.openengie.core.*;
 import com.strubium.openengie.core.generated.OreGenerator;
 import com.strubium.openengie.core.multi.gui.MultiblockGuiHandler;
-import com.strubium.openengie.core.multi.patch.AlloyKlinMultiblock;
+import com.strubium.openengie.core.multi.patch.PatchouliMultiblockCompat;
 import com.strubium.openengie.core.multi.recipe.MultiblockRecipeRegistry;
 import com.strubium.openengie.core.registry.Registry;
 import mcp.MethodsReturnNonnullByDefault;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLConstructionEvent;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -76,7 +77,7 @@ public class OpenEngineering {
 
         Registry.registerOreDict();
 
-        AlloyKlinMultiblock.register();
+        PatchouliMultiblockCompat.register();
         MultiblockRecipeRegistry.loadAll();
 
     }

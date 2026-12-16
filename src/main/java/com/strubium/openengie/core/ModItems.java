@@ -9,7 +9,7 @@ import net.minecraft.util.ResourceLocation;
 
 
 public class ModItems {
-    public static final Item TOOL_NOVICE_HAMMER = createItem("tool_novice_hammer").setMaxDamage(300).setMaxStackSize(1);
+    public static final Item TOOL_NOVICE_HAMMER = new ItemHammer("tool_novice_hammer").setMaxDamage(300).setMaxStackSize(1);
 
     public static final Item TOOL_HAMMER = new ItemHammer("tool_hammer").setMaxDamage(500).setMaxStackSize(1);
 

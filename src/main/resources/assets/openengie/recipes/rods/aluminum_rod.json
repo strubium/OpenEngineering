@@ -1,7 +1,7 @@
 {
   "type": "forge:ore_shaped",
   "result": {
-    "item": "openengie:stick_aluminium",
+    "item": "openengie:stick_aluminum",
     "count": 4
   },
   "pattern": [

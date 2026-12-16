@@ -24,6 +24,9 @@ public class MultiblockClientEvents {
         for (MultiblockDefinition def : MultiblockRegistry.all()) {
             for (MultiblockDefinition.ModelPart part : def.getModelParts()) {
                 ModelBakery.registerItemVariants(carrier, part.model);
+                if (part.activeModel != null) {
+                    ModelBakery.registerItemVariants(carrier, part.activeModel);
+                }
             }
         }
     }
