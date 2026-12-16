@@ -2,6 +2,7 @@ package com.strubium.openengie.core;
 
 import com.strubium.openengie.Tags;
 import com.strubium.openengie.OpenEngineering;
+import com.strubium.openengie.core.items.ItemHammer;
 import com.strubium.openengie.core.registry.Registry;
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
@@ -10,7 +11,7 @@ import net.minecraft.util.ResourceLocation;
 public class ModItems {
     public static final Item TOOL_NOVICE_HAMMER = createItem("tool_novice_hammer").setMaxDamage(300).setMaxStackSize(1);
 
-    public static final Item TOOL_HAMMER = createItem("tool_hammer").setMaxDamage(500).setMaxStackSize(1);
+    public static final Item TOOL_HAMMER = new ItemHammer("tool_hammer").setMaxDamage(500).setMaxStackSize(1);
 
     public static final Item TOOL_WIRECUTTERS = createItem("tool_wirecutters").setMaxDamage(475).setMaxStackSize(1);
 

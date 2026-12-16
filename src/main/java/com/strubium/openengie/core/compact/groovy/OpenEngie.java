@@ -10,6 +10,9 @@ public class OpenEngie extends GroovyPropertyContainer {
     // This will get added to groovy as 'mods.openengie.crafting_tool_damage_shaped'
     public final GroovyToolDamageShapedRecipe crafting_tool_damage_shaped = new GroovyToolDamageShapedRecipe();
 
+    // This will get added to groovy as 'mods.openengie.multiblock'
+    public final GroovyMultiblockRecipe multiblock = new GroovyMultiblockRecipe();
+
     public OpenEngie() {
         INSTANCE = this;
     }

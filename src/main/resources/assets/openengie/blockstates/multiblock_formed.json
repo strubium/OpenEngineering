@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "master=true":  { "model": "openengie:empty" },
+    "master=false": { "model": "openengie:empty" }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "openengie:alloy_kiln",
+  "inputs": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotGold"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "ingotSilver"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "openengie:electrum_ingot",
+      "count": 2
+    }
+  ],
+  "time": 200
+}
