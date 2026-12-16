@@ -8,6 +8,7 @@ import com.strubium.openengie.core.blocks.alloy.BlockAlloyBrick;
 import com.strubium.openengie.core.blocks.chute.BlockLadderChute;
 import com.strubium.openengie.core.blocks.concrete.BlockConcreteLayer;
 import com.strubium.openengie.core.blocks.ladder.BlockMetalLadder;
+import com.strubium.openengie.core.multi.BlockMultiblockFormed;
 import com.strubium.openengie.core.registry.Registry;
 import net.minecraft.block.*;
 import net.minecraft.block.material.MapColor;
@@ -173,6 +174,8 @@ public class ModBlocks {
 
 
     public static final Block TREATED_WOOD_CHUTE = createChute(TREATED_WOOD_PLANK);
+
+    public static final BlockMultiblockFormed MULTIBLOCK_FORMED = new BlockMultiblockFormed();
 
 
     public static Block createBlock(Material material, String name){
@@ -425,6 +428,7 @@ public class ModBlocks {
         Registry.addBlock(SHEETMETAL_ELECTRUM_LADDER_CHUTE);
 
         Registry.addBlock(TREATED_WOOD_CHUTE);
+        Registry.addBlock(MULTIBLOCK_FORMED);
 
         Registry.addBlock(SHEETMETAL_ALUMINUM_CHUTE);
         Registry.addBlock(SHEETMETAL_STEEL_CHUTE);

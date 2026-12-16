@@ -3,7 +3,9 @@ package com.strubium.openengie;
 import com.strubium.openengie.assets.RuntimeAssets;
 import com.strubium.openengie.core.*;
 import com.strubium.openengie.core.generated.OreGenerator;
+import com.strubium.openengie.core.multi.gui.MultiblockGuiHandler;
 import com.strubium.openengie.core.multi.patch.AlloyKlinMultiblock;
+import com.strubium.openengie.core.multi.recipe.MultiblockRecipeRegistry;
 import com.strubium.openengie.core.registry.Registry;
 import mcp.MethodsReturnNonnullByDefault;
 import net.minecraft.creativetab.CreativeTabs;
@@ -12,6 +14,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLConstructionEvent;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -19,6 +22,9 @@ import org.apache.logging.log4j.Logger;
 @Mod(modid = Tags.MOD_ID, name = Tags.MOD_NAME, version = Tags.VERSION)
 @Mod.EventBusSubscriber
 public class OpenEngineering {
+
+    @Mod.Instance(Tags.MOD_ID)
+    public static OpenEngineering instance;
 
     public static final Logger LOGGER = LogManager.getLogger(Tags.MOD_NAME);
 
@@ -42,6 +48,8 @@ public class OpenEngineering {
         ModBlocks.init();
         ModTileEntities.init();
         ModItems.init();
+        ModMultiblocks.init();
+        NetworkRegistry.INSTANCE.registerGuiHandler(this, new MultiblockGuiHandler());
 
         if (event.getSide().isClient()) {
             ModTileEntitiesClient.clientInit();
@@ -69,6 +77,7 @@ public class OpenEngineering {
         Registry.registerOreDict();
 
         AlloyKlinMultiblock.register();
+        MultiblockRecipeRegistry.loadAll();
 
     }
 }

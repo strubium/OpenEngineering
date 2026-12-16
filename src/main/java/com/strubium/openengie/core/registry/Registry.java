@@ -85,7 +85,7 @@ public class Registry {
 
     public static void registerTileEntities() {
         for (TileEntry entry : TILE_ENTITIES) {
-            GameRegistry.registerTileEntity(entry.clazz, entry.id);
+            GameRegistry.registerTileEntity(entry.clazz, new ResourceLocation(com.strubium.openengie.Tags.MOD_ID, entry.id));
         }
     }
 
