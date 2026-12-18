@@ -11,6 +11,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.items.CapabilityItemHandler;
 
 import javax.annotation.Nullable;
@@ -72,7 +73,15 @@ public class TileMultiblockPart extends TileEntity {
 
     @Override
     public boolean hasCapability(Capability<?> capability, @Nullable EnumFacing facing) {
-        if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) return getMaster() != null;
+        if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
+            return getMaster() != null;
+        }
+
+        if (capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY) {
+            TileMultiblockMaster master = getMaster();
+            return master != null && master.hasFluidTank();
+        }
+
         return super.hasCapability(capability, facing);
     }
 
@@ -81,8 +90,24 @@ public class TileMultiblockPart extends TileEntity {
     public <T> T getCapability(Capability<T> capability, @Nullable EnumFacing facing) {
         if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
             TileMultiblockMaster master = getMaster();
-            if (master != null) return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(master.getExternalHandler());
+
+            if (master != null) {
+                return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(
+                        master.getExternalHandler()
+                );
+            }
         }
+
+        if (capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY) {
+            TileMultiblockMaster master = getMaster();
+
+            if (master != null && master.hasFluidTank()) {
+                return CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY.cast(
+                        master.getFluidHandler()
+                );
+            }
+        }
+
         return super.getCapability(capability, facing);
     }
 

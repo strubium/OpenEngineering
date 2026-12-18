@@ -1,0 +1,6 @@
+{
+  "parent": "openengie:block/multiblock/coke_oven",
+  "textures": {
+    "off": "openengie:blocks/stone_device_coke_oven_on"
+  }
+}

@@ -216,5 +216,6 @@ tile.openengie.steel_ladder.name=Steel Ladder
 itemGroup.ie=OpenEngineering
 tile.openengie.multiblock_formed.name=Formed Multiblock
 multiblock.openengie.alloy_kiln=Alloy Kiln
+multiblock.openengie.coke_oven=Coke Oven
 message.openengie.multiblock.formed=Multiblock formed!
 message.openengie.multiblock.incorrect=Incorrect placement

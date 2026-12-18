@@ -80,6 +80,7 @@ public final class MultiblockDefinition {
     private final ResourceLocation recipeType;
     private final List<ModelPart> modelParts;
     private final Supplier<ItemStack> icon;
+    private final int fluidTankCapacity;
 
     private MultiblockDefinition(Builder b) {
         this.id = b.id;
@@ -94,6 +95,7 @@ public final class MultiblockDefinition {
         this.recipeType = b.recipeType != null ? b.recipeType : b.id;
         this.modelParts = Collections.unmodifiableList(new ArrayList<>(b.modelParts));
         this.icon = b.icon;
+        this.fluidTankCapacity = b.fluidTankCapacity;
     }
 
     public static Builder builder(ResourceLocation id, int sizeX, int sizeY, int sizeZ) {
@@ -115,6 +117,14 @@ public final class MultiblockDefinition {
 
     /** Stack shown as the machine's icon / catalyst in recipe viewers. */
     public ItemStack getIcon() { return icon.get(); }
+
+    public int getFluidTankCapacity() {
+        return fluidTankCapacity;
+    }
+
+    public boolean hasFluidTank() {
+        return fluidTankCapacity > 0;
+    }
 
     /** Translation key used for the GUI title. */
     public String getTranslationKey() {
@@ -215,6 +225,7 @@ public final class MultiblockDefinition {
         private ResourceLocation recipeType;
         private final List<ModelPart> modelParts = new ArrayList<>();
         private Supplier<ItemStack> icon = () -> ItemStack.EMPTY;
+        private int fluidTankCapacity = 0;
 
         private Builder(ResourceLocation id, int sizeX, int sizeY, int sizeZ) {
             if (sizeX < 1 || sizeY < 1 || sizeZ < 1) throw new IllegalArgumentException("All dimensions must be >= 1");
@@ -283,6 +294,20 @@ public final class MultiblockDefinition {
         /** Item used as icon/catalyst in JEI (lazy, items may not exist yet when definitions are built). */
         public Builder icon(Supplier<ItemStack> icon) {
             this.icon = icon;
+            return this;
+        }
+
+        /**
+         * Adds an internal fluid tank to this multiblock.
+         *
+         * @param capacity Capacity in millibuckets (1000 = 1 bucket).
+         */
+        public Builder fluidTank(int capacity) {
+            if (capacity < 0) {
+                throw new IllegalArgumentException("Fluid tank capacity cannot be negative");
+            }
+
+            this.fluidTankCapacity = capacity;
             return this;
         }
 

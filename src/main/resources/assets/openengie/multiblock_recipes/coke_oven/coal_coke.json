@@ -1,0 +1,21 @@
+{
+  "type": "openengie:coke_oven",
+  "inputs": [
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "openengie:coal_coke"
+    }
+  ],
+  "fluid_inputs": [],
+  "fluid_outputs": [
+    {
+      "fluid": "creosote",
+      "amount": 500
+    }
+  ],
+  "time": 200
+}

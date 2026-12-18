@@ -1,11 +1,11 @@
 {
   "__comment": "Alloy smelter model (front=NORTH, origin = min corner of the master block; JSON models may span -16..32 units around it).",
   "textures": {
-    "bottom": "immersiveengineering:blocks/stone_device_allloy_smelter_bottom",
-    "off": "immersiveengineering:blocks/stone_device_allloy_smelter_off",
-    "side": "immersiveengineering:blocks/stone_device_allloy_smelter_side",
-    "top": "immersiveengineering:blocks/stone_device_allloy_smelter_top",
-    "particle": "immersiveengineering:blocks/stone_device_allloy_smelter_side"
+    "bottom": "openengie:blocks/stone_device_allloy_smelter_bottom",
+    "off": "openengie:blocks/stone_device_allloy_smelter_off",
+    "side": "openengie:blocks/stone_device_allloy_smelter_side",
+    "top": "openengie:blocks/stone_device_allloy_smelter_top",
+    "particle": "openengie:blocks/stone_device_allloy_smelter_side"
   },
   "elements": [
     {

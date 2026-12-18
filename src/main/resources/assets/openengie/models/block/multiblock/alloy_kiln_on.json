@@ -1,6 +1,6 @@
 {
   "parent": "openengie:block/multiblock/alloy_kiln",
   "textures": {
-    "off": "immersiveengineering:blocks/stone_device_allloy_smelter_on"
+    "off": "openengie:blocks/stone_device_allloy_smelter_on"
   }
 }

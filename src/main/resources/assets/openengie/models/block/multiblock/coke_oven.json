@@ -1,0 +1,42 @@
+{
+  "__comment": "Alloy smelter model (3x3x3 centered around master block at [1,1,1]; spans -16..32 on all axes).",
+  "textures": {
+    "bottom": "openengie:blocks/stone_device_coke_oven",
+    "off": "openengie:blocks/stone_device_coke_oven_off",
+    "side": "openengie:blocks/stone_device_coke_oven",
+    "top": "openengie:blocks/stone_device_coke_oven",
+    "particle": "openengie:blocks/stone_device_coke_oven"
+  },
+  "elements": [
+    {
+      "from": [-16, -16, -16],
+      "to": [32, 32, 32],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "uv": [0, 0, 16, 16]
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [0, 0, 16, 16]
+        },
+        "north": {
+          "texture": "#off",
+          "uv": [0, 0, 16, 16]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [0, 0, 16, 16]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [0, 0, 16, 16]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [0, 0, 16, 16]
+        }
+      }
+    }
+  ]
+}

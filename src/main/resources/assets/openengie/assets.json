@@ -317,6 +317,21 @@
       "url":"https://raw.githubusercontent.com/BluSunrize/ImmersiveEngineering/1.13pre/src/main/resources/assets/immersiveengineering/textures/blocks/stone_device_allloy_smelter_top.png"
     },
     {
+      "name":"stone_device_coke_oven",
+      "type": "block",
+      "url":"https://raw.githubusercontent.com/BluSunrize/ImmersiveEngineering/1.13pre/src/main/resources/assets/immersiveengineering/textures/blocks/stone_device_coke_oven.png"
+    },
+    {
+      "name":"stone_device_coke_oven_off",
+      "type": "block",
+      "url":"https://raw.githubusercontent.com/BluSunrize/ImmersiveEngineering/1.13pre/src/main/resources/assets/immersiveengineering/textures/blocks/stone_device_coke_oven_off.png"
+    },
+    {
+      "name":"stone_device_coke_oven_on",
+      "type": "block",
+      "url":"https://raw.githubusercontent.com/BluSunrize/ImmersiveEngineering/1.13pre/src/main/resources/assets/immersiveengineering/textures/blocks/stone_device_coke_oven_on.png"
+    },
+    {
       "name":"connector_breaker_switch",
       "url":"https://raw.githubusercontent.com/BluSunrize/ImmersiveEngineering/1.13pre/src/main/resources/assets/immersiveengineering/textures/blocks/connector_breaker_switch.png",
       "type":"block"
